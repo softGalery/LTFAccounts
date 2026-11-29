@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Expense;
+use Illuminate\Support\Facades\File;
 
 class ExpenseController extends Controller
 {
@@ -65,5 +66,14 @@ class ExpenseController extends Controller
                 'message' => 'Failed to create expense'
             ], 500);
         }
+    }
+
+    public function deleteExpense(Request $request)
+    {
+        $user_id = Auth::id();
+        $expense_id = $request->input('id');
+        $filePath = $request->input('file_path');
+        File::delete($filePath);
+        return Expense::where('user_id', $user_id)->where('id', $expense_id)->delete();
     }
 }

@@ -60,6 +60,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/expense', [ExpenseController::class, 'index'])->name('create.index');
     Route::get('/all-expenses', [ExpenseController::class, 'getExpenses'])->name('get.expenses');
     Route::post('/delete-expense',[ExpenseController::class, 'deleteExpense'])->name('delete.expense');
+    Route::post('/get-expense-by-id',[ExpenseController::class, 'getExpenseById'])->name('get.expense.by.id');
+    Route::post('/update-expense',[ExpenseController::class, 'updateExpense'])->name('update.expense');
 
 });
 

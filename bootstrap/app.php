@@ -30,7 +30,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'edit-earning',
             'get-earning-by-id',
             'expense-create',
-            'delete-expense'
+            'delete-expense',
+            'get-expense-by-id',
+            'update-expense'
         ]);
     })
 

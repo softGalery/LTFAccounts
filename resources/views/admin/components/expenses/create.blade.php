@@ -33,7 +33,7 @@
                                         <option value="" selected>Choose Type</option>
                                         <option >cash</option>
                                         <option >bank</option>
-                                        <option >accounts_receivable</option>
+                                        <option >accounts_payable</option>
                                     </select>
                                 </div>
                                 <div class="mb-5">
@@ -41,24 +41,7 @@
                                     <input type="date" class="form-control" id="expense-date">
                                 </div>
                             </div>
-                            <!-- <div class="col">
-                                <div class="mb-5">
-                                    <label for="message-text" class="col-form-label">Price:</label>
-                                    <input type="number" class="form-control" id="expense-price">
-                                </div>
-                                <div class="mb-5">
-                                    <label for="message-text" class="col-form-label">Purchases date:</label>
-                                    <input type="date" class="form-control" id="expense-purchases-date">
-                                </div>
-                                <div class="mb-5">
-                                    <label for="message-text" class="col-form-label">Estimated Life:</label>
-                                    <input type="number" class="form-control" id="expense-estimated-life">
-                                </div>
-                                <div class="mb-5">
-                                    <label for="message-text" class="col-form-label">Location:</label>
-                                    <input class="form-control" id="expense-purchases-location">
-                                </div>
-                            </div> -->
+                           
                         </div>
                     </div>
 

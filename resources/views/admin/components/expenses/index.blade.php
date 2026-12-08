@@ -72,6 +72,13 @@
             $('#expenseDeleteID').val(id);
             $('#expenseDeleteFilePath').val(path);
         })
+        $('.expenseEditBtn').on('click',async function(){
+            let id = $(this).data('id');
+            let path = $(this).data('path');
+            $('#expenseUpdate').modal('show');
+            await getExpenseById(id, path);
+        })
+
 
     }    
 </script>

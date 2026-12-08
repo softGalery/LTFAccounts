@@ -115,7 +115,7 @@
         {
             errorToast('Please enter asset name');
         }
-        else if (assetDescriptionUpdate.length === 0)
+        else if (assetDescriptionUpdate.length === 0);
         {
             errorToast('Please enter asset description');
         }

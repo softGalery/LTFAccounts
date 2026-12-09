@@ -41,8 +41,8 @@
                                     <input type="date" class="form-control" id="expense-date-update">
                                 </div>
                                 <div class="mb-5">
-                                    <input class="" id="expenseUpdateID">
-                                    <input class="" id="expenseImageUpdateFilePath">
+                                    <input class="d-none" id="expenseUpdateID">
+                                    <input class="d-none" id="expenseImageUpdateFilePath">
                                 </div>
                             </div>
 
@@ -74,7 +74,57 @@ async function getExpenseById(id, path) {
 
 };
 async function updateExpense(){
+    let expenseId = document.getElementById('expenseUpdateID').value;
+    let expenseName = document.getElementById('expenseNameUpdate').value;
+    let expenseDescription = document.getElementById('expenseDescriptionUpdate').value;
+    let expenseAmount = document.getElementById('expenseAmountUpdate').value;
+    let expenseImage = document.getElementById('expenseImageUpdate').files[0];
+    let expenseImagePath = document.getElementById('expenseImageUpdateFilePath').value;
+    let expenseType = document.getElementById('expenseTypeUpdate').value;
+    let expenseDate = document.getElementById('expense-date-update').value;
 
+    if(expenseName.length === 0){
+        errorToast("Expense name is required");
+    }
+    else if(expenseDescription.length === 0){
+        errorToast("Expense description is required");
+    }
+    else if(expenseAmount.length === 0){
+        errorToast("Expense amount is required");
+    }
+    else if(expenseType.length === 0){
+        errorToast("Expense type is required");
+    }
+    else if(expenseDate.length === 0){
+        errorToast("Expense date is required");
+    }
+    else{
+        document.getElementById('expense-update-modal-close').click();
+        let formData = new FormData();
+        formData.append('id', expenseId);
+        formData.append('name', expenseName);
+        formData.append('description', expenseDescription);
+        formData.append('amount', expenseAmount);
+        formData.append('image_path', expenseImagePath);
+        formData.append('type', expenseType);
+        formData.append('expense_date', expenseDate);
+
+        if(expenseImage){
+            formData.append('img', expenseImage);
+        }
+
+        let res = await axios.post("/update-expense", formData);
+
+        if(res.status === 200){
+            successToast("Expense updated successfully");
+            document.getElementById('expense-update').reset();
+            document.getElementById('expense-update-modal-close').click();
+            await getExpenses();
+        }
+        else{
+            errorToast("Something went wrong");
+        }
+    }
 }
 
 

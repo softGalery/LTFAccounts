@@ -59,11 +59,11 @@
     </div>
 </div>
 <script>
-async function getExpenseById(id, path) {
+async function getExpenseById(id, filePath) {
     document.getElementById('expenseUpdateID').value = id;
-    document.getElementById('expenseImageUpdateFilePath').value = path;
+    document.getElementById('expenseImageUpdateFilePath').value = filePath;
 
-    document.getElementById('updateExpenseImg').src = path;
+    document.getElementById('updateExpenseImg').src = filePath;
     let res = await axios.post("/get-expense-by-id", {id: id})
 
     document.getElementById('expenseNameUpdate').value = res.data.name;
@@ -108,6 +108,7 @@ async function updateExpense(){
         formData.append('image_path', expenseImagePath);
         formData.append('type', expenseType);
         formData.append('expense_date', expenseDate);
+        formData.append('file_path', expenseImagePath);
 
         if(expenseImage){
             formData.append('img', expenseImage);

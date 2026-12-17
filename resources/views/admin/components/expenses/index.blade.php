@@ -74,9 +74,9 @@
         })
         $('.expenseEditBtn').on('click',async function(){
             let id = $(this).data('id');
-            let path = $(this).data('path');
+            let filePath = $(this).data('path');
+            await getExpenseById(id, filePath);
             $('#expenseUpdate').modal('show');
-            await getExpenseById(id, path);
         })
 
 

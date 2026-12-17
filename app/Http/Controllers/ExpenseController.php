@@ -96,8 +96,9 @@ class ExpenseController extends Controller
             $user_id = Auth::id();
             $expense_id = $request->input('id');
             $amount = floatval($request->input('amount'));
+            $filePath = $request->input('file_path');
             
-            if($request->hasFile('img'))
+            if ($request->hasFile('img'))
                 {
                     $img = $request->file('img');
                     $t = time();
@@ -109,7 +110,7 @@ class ExpenseController extends Controller
                     $img->move(public_path('uploads/expenses'), $img_name);
 
                     // Delete the old image file if it exists
-                    $filePath = $request->input('file_path');
+                    
                     File::delete($filePath);
 
                     // Update the expense with the new image

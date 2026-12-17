@@ -30,9 +30,9 @@
             <span class="nav-icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
             <span class="nav-text">Earnings</span>
         </a>
-        <a class="nav-link" href="tables.html">
+        <a class="nav-link" href="{{ url('/expense') }}">
             <span class="nav-icon"><i class="bi bi-table" aria-hidden="true"></i></span>
-            <span class="nav-text">Tables</span>
+            <span class="nav-text">Expenses</span>
         </a>
         <a class="nav-link" href="forms.html">
             <span class="nav-icon"><i class="bi bi-ui-checks-grid" aria-hidden="true"></i></span>

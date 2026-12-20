@@ -69,15 +69,14 @@
     </div>
 </div>
 <script>
-
-    async function getAssetById(id, path){
+    async function fillupAssetForm(id, filePath){
 
         // Set hidden fields
         document.getElementById('assetUpdateID').value = id;
-        document.getElementById('assetUpdateFilePath').value = path;
+        document.getElementById('assetUpdateFilePath').value = filePath;
 
         // Show existing image first
-        document.getElementById('assetImg').src = path;
+        document.getElementById('assetImg').src = filePath;
 
         // Get asset from server
         let res = await axios.post("/asset-get-by-id", {
@@ -115,7 +114,7 @@
         {
             errorToast('Please enter asset name');
         }
-        else if (assetDescriptionUpdate.length === 0);
+        else if (assetDescriptionUpdate.length === 0)
         {
             errorToast('Please enter asset description');
         }

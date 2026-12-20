@@ -45,10 +45,7 @@
                 <label for="note" class="form-label">Accounts Payable Note</label>
                 <input type="text" class="form-control" id="acpNoteUpdate" aria-describedby="note">
             </div>
-            <div class="mb-4">
-                    <div class="form-check">
-                            <input class="" id="accountsPayableUpdateID">
-                    </div>
+            <input class="d-none" id="accountsPayableUpdateID">
           </form>
       </div>
       <div class="modal-footer">

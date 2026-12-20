@@ -85,9 +85,10 @@
 
         $('.assetEditBtn').on('click',async function (){
             let id= $(this).data('id');
-            let path=$(this).data('path');
+            let filePath=$(this).data('path');
             $("#assetUpdate").modal('show');         // Show delete modal
-            await getAssetById(id, path);
+            fillupAssetForm(id, filePath);
+            // get id into the delete modal input field
         })
 
     }

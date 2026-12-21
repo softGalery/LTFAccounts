@@ -32,7 +32,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'expense-create',
             'delete-expense',
             'get-expense-by-id',
-            'update-expense'
+            'update-expense',
+            'create-business-profile'
         ]);
     })
 

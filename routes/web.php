@@ -6,6 +6,7 @@ use App\Http\Controllers\LiabilityController;
 use App\Http\Controllers\EarningController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\BusinessProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -62,6 +63,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/delete-expense',[ExpenseController::class, 'deleteExpense'])->name('delete.expense');
     Route::post('/get-expense-by-id',[ExpenseController::class, 'getExpenseById'])->name('get.expense.by.id');
     Route::post('/update-expense',[ExpenseController::class, 'updateExpense'])->name('update.expense');
+
+    // This is business profile section
+    Route::get('/business-profile', [BusinessProfileController::class, 'index'])->name('businessProfile.index');
+    Route::post('/create-business-profile', [BusinessProfileController::class, 'createBusinessProfile'])->name('businessProfile.create');
 
 });
 

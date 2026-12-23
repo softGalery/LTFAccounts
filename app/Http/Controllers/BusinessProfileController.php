@@ -15,6 +15,12 @@ class BusinessProfileController extends Controller
         return view('admin.pages.businessProfile');
     }
 
+    public function getBusinessProfile()
+    {
+        $user_id = Auth::id();
+        return BusinessProfile::where('user_id', $user_id)->get();
+    }
+
     public function createBusinessProfile(Request $request)
     {
         $request->validate([
@@ -71,4 +77,9 @@ class BusinessProfileController extends Controller
             ], 500);
         }
     }
+    public function updateBusinessProfile(Request $request)
+    {
+        
+    }
+
 }

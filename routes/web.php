@@ -67,6 +67,7 @@ Route::middleware('auth')->group(function () {
     // This is business profile section
     Route::get('/business-profile', [BusinessProfileController::class, 'index'])->name('businessProfile.index');
     Route::post('/create-business-profile', [BusinessProfileController::class, 'createBusinessProfile'])->name('businessProfile.create');
+    Route::get('/my-profile', [BusinessProfileController::class, 'getBusinessProfile'])->name('businessProfile.get');
 
 });
 
